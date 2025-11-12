@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daily News</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-img-top { height: 200px; object-fit: cover; }
+        .featured-img { height: 400px; object-fit: cover; }
+        footer { background: #343a40; color: white; text-align: center; padding: 15px; margin-top: 40px; }
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card-link:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="static/daily news.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top me-2 rounded-circle">
+                Daily News Nigeria
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('front_page') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('politics') }}">Politics</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('sports') }}">Sports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('economy') }}">Economy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('culture') }}">Culture</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('technology') }}">Technology</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('weather') }}">Weather</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('health') }}">Health</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('education') }}">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('entertainment') }}">Entertainment</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Featured headline -->
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-lg-8 mb-3">
+                <a href="{{ url_for('politics') }}" class="card-link">
+                    <div class="card">
+                        <img src="/static/politics.jpg" class="card-img-top featured-img" alt="Politics">
+                        <div class="card-body">
+                            <h2 class="card-title">Nigeria's New Infrastructure Plan</h2>
+                            <p class="card-text">
+                                The Nigerian government has approved a major highway renovation project connecting Lagos and Abuja.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4">
+                <a href="{{ url_for('sports') }}" class="card-link">
+                    <div class="card mb-3">
+                        <img src="/static/sports.jpg" class="card-img-top" alt="Super Eagles">
+                        <div class="card-body">
+                            <h5 class="card-title">Super Eagles Win Thriller</h5>
+                            <p class="card-text">
+                                Nigeria's Super Eagles defeated Ghana 2-1 in a tense World Cup qualifier match last night.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ url_for('weather') }}" class="card-link">
+                    <div class="card mb-3">
+                        <img src="/static/nigeria_weather.webp" class="card-img-top" alt="Weather">
+                        <div class="card-body">
+                            <h5 class="card-title">Weather Alert in Lagos</h5>
+                            <p class="card-text">
+                                Heavy rainfall expected in Lagos this weekend. Residents advised to take precautions.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Other news grid -->
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+                <a href="{{ url_for('economy') }}" class="card-link">
+                    <div class="card h-100 shadow-sm">
+                        <img src="/static/nigeria_economy.jpg" class="card-img-top" alt="Economy">
+                        <div class="card-body">
+                            <h5 class="card-title">Nigeria's Economy on the Rise</h5>
+                            <p class="card-text">
+                                Nigeria's trade and oil sectors show significant growth as new economic reforms take effect.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col">
+                <a href="{{ url_for('culture') }}" class="card-link">
+                    <div class="card h-100 shadow-sm">
+                        <img src="/static/nigeria_culture.jpg" class="card-img-top" alt="Culture">
+                        <div class="card-body">
+                            <h5 class="card-title">Durbar Festival Returns</h5>
+                            <p class="card-text">
+                                Kano hosts the annual Durbar festival, celebrating Nigeria's rich heritage and royal traditions.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col">
+                <a href="{{ url_for('technology') }}" class="card-link">
+                    <div class="card h-100 shadow-sm">
+                        <img src="/static/nigeria_tech.jpg" class="card-img-top" alt="Technology">
+                        <div class="card-body">
+                            <h5 class="card-title">Tech Startups Thrive</h5>
+                            <p class="card-text">
+                                Lagos-based tech startups attract international investors as the tech ecosystem expands rapidly.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col">
+            <a href="{{ url_for('health') }}" class="card-link">
+                <div class="card h-100 shadow-sm">
+                    <img src="/static/nigeria_health.jpg" class="card-img-top" alt="Health">
+                    <div class="card-body">
+                        <h5 class="card-title">Health Initiative Launched</h5>
+                        <p class="card-text">
+                            The government launches a nationwide campaign to improve access to primary healthcare across Nigeria.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('education') }}" class="card-link">
+                <div class="card h-100 shadow-sm">
+                    <img src="/static/nigeria_education.jpeg" class="card-img-top" alt="Education">
+                    <div class="card-body">
+                        <h5 class="card-title">New STEM Program for Students</h5>
+                        <p class="card-text">
+                            Nigerian schools introduce new STEM initiatives to prepare students for future technology careers.
+                        </p>
+        </div>
+    </div>
+</a>
+        </div>
+        <div class="col">
+            <a href="{{ url_for('entertainment') }}" class="card-link">
+                <div class="card h-100 shadow-sm">
+                    <img src="/static/nigeria_entertainment.jpeg" class="card-img-top" alt="Entertainment">
+                    <div class="card-body">
+                        <h5 class="card-title">Nollywood Film Festival Highlights</h5>
+                        <p class="card-text">
+                            The annual Nollywood film festival showcases the latest hits and emerging talent in Nigerian cinema.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer class="mt-4">
+        <p>&copy; 2025 Daily News Nigeria. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
